@@ -82,12 +82,23 @@ def extrair_dados_boa_vista(caminho_do_pdf):
         dados["VALOR BRUTO"] = extrair_texto(pagina, area_clip)
 
     # 6. TIPO DE SERVIÇO
-    areas = pagina.search_for("Classificação do Serviço")
-    if areas:
-        area_clip = fitz.Rect(
-            areas[0].x0, areas[0].y1, pagina.rect.width, areas[0].y1 + 40
-        )
-        dados["TIPO DE SERVIÇO"] = extrair_texto(pagina, area_clip).replace("\n", " ")
+    tabela_servicos = {
+        "30.808.276/0002-42": "100000002",
+        "04.451.516/0001-03": "100000001",
+        "08.538.011/0001-31": "100000028",
+        "05.608.779/0001-46": "100000012",
+    }
+
+    # Pega o CNPJ que já foi extraído no passo 3
+    cnpj_fornecedor = dados.get("CNPJ FORNECEDOR")
+
+    # Verifica se o CNPJ foi encontrado e busca o serviço correspondente na tabela
+    if cnpj_fornecedor:
+        # O método .get() busca o CNPJ na tabela. Se não achar, retorna o valor padrão "N/A".
+        dados["TIPO DE SERVIÇO"] = tabela_servicos.get(cnpj_fornecedor, "N/A")
+    else:
+        # Caso o CNPJ não tenha sido extraído do PDF
+        dados["TIPO DE SERVIÇO"] = "N/A"
 
     # 5. VALOR DA RETENÇÃO (Valor do(s) Serviço(s))
     areas = pagina.search_for("Retenções Federais")

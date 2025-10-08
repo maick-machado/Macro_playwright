@@ -19,7 +19,7 @@ def ler_dados_da_planilha(nome_arquivo: str):
     """
     try:
         # Verifica se o arquivo existe na pasta do script
-        caminho_arquivo = os.path.join(os.path.dirname(__file__), nome_arquivo)
+        caminho_arquivo = nome_arquivo
 
         if not os.path.exists(caminho_arquivo):
             print(f"Erro: O arquivo '{nome_arquivo}' não foi encontrado na pasta.")
